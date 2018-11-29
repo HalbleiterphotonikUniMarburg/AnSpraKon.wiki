@@ -8,7 +8,7 @@ ansprakon.preprocess_image() --> imagepreprocessor.py, basic preprocessing for t
 ansprakon.cut_rois() --> roi_cutter.py, cut ocr_rois and feat_rois and if necessary do specific preprocessing
 ansprakon.detect_feat() --> feat_detector.py, detect if a feature is present
 ansprakon.run_ssocr() --> ssocr.py, run ssocr with the option defined
-ansprakon.process_result() --> format the values in a way they are ice to read out loud
+ansprakon.process_result() --> format the values in a way they are nice to read out loud
 ```
 
 ## Naming convention
