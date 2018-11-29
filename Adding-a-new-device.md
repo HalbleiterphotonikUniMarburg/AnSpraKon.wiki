@@ -7,6 +7,6 @@ The steps you have to care about are:
         ansprakon.preprocess_image() --> imagepreprocessor.py, basic preprocessing for the whole image
         ansprakon.cut_rois() --> roi_cutter.py, cut ocr_rois and feat_rois and if necessary do specific preprocessing
         ansprakon.run_ssocr() --> ssocr.py, run ssocr with the option defined
-        ansprakon.detect_feat() --> 
-        ansprakon.process_result()
+        ansprakon.detect_feat() --> detect if a feature is present
+        ansprakon.process_result() --> format the values in a way they are ice to read out loud
 ```
