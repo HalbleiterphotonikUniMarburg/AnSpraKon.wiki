@@ -107,3 +107,5 @@ NONAME indoor/outdoor thermometer
 
     return [ocr_rois, feat_rois]
 ```
+Here we define our our ROIs with numpy array slicing. Then we transform the image, because we don't want the numbers to be italic. Also we put a border around the warped ROI, this also makes it better to read for SSOCR.
+Finally we put our cut out rois into an array ocr_rois or feat_rois. 
