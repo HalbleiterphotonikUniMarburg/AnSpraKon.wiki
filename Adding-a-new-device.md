@@ -109,3 +109,67 @@ NONAME indoor/outdoor thermometer
 ```
 Here we define our our ROIs with numpy array slicing. Then we transform the image, because we don't want the numbers to be italic. Also we put a border around the warped ROI, this also makes it better to read for SSOCR.
 Finally we put our cut out rois into an array ocr_rois or feat_rois. 
+
+## adding the ssocr_device_XX function to ssocr.py 
+This here just holds an array with the desired flags for sscor.
+```python
+def ssocr_device_4(rois):
+    """
+NONAME indoor/outdoor thermometer
+    :param rois:
+    :return: call of call_ssocr with the ssocr arguments matching the device
+    """
+    device_ssocr_args = [
+        "-d", "-1",
+        "-i", "1",
+        "-n", "2",
+        "-C"
+
+    ]
+```
+
+## adding the process_results_device_XX function to result_processor.py
+Here we do just formatting work, e.g. we take our results and pack it into nice to read sentences and/or we decide what kind of feedback to read out depending on the result.
+```python
+def process_results_device_4(rois_processed):
+    """
+NONAME indoor/outdoor thermometer
+    :param rois_processed:
+    :return:
+    """
+    temp_result_pattern = re.compile("\d?\d\d")
+
+    indoor_temp_result = temp_result_pattern.search(rois_processed[0][0].rstrip())
+    outdoor_temp_result = temp_result_pattern.search(rois_processed[0][1].rstrip())
+    print(rois_processed[0][0], rois_processed[0][1])
+
+    if indoor_temp_result is not None and outdoor_temp_result is not None:
+        regex_indoor_temp_result = temp_result_pattern.search(rois_processed[0][0]).group(0)
+        regex_outdoor_temp_result = temp_result_pattern.search(rois_processed[0][1]).group(0)
+        print(regex_indoor_temp_result)
+        print(regex_outdoor_temp_result)
+
+        rois_processed[0][0] = regex_indoor_temp_result[:-1] + "." + regex_indoor_temp_result[-1] + "°C"
+        rois_processed[0][1] = regex_outdoor_temp_result[:-1] + "." + regex_outdoor_temp_result[-1] + "°C"
+
+    else:
+        results_processed = None
+        return results_processed
+        print("Dropping bad result.")
+
+    if rois_processed[1][0] and rois_processed[1][1] and not rois_processed[1][2] and not rois_processed[1][3]:
+        rois_processed[0][0] += " Innentemperatur."
+        rois_processed[0][1] += " Außentemperatur."
+
+    if rois_processed[1][0] and not rois_processed[1][1] and rois_processed[1][2] and rois_processed[1][3]:
+        rois_processed[0][0] += " Maximal Innentemperatur."
+        rois_processed[0][1] += " Minimal Innentemperatur."
+
+    if not rois_processed[1][0] and rois_processed[1][1] and rois_processed[1][2] and rois_processed[1][3]:
+        rois_processed[0][0] += " Maximal Außentemperatur."
+        rois_processed[0][1] += " Minimal Außentemperatur."
+
+    results_processed = rois_processed[0][0] + " " + rois_processed[0][1]
+
+    return results_processed
+``` 
